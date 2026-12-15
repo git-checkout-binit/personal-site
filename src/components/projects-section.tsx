@@ -10,15 +10,15 @@ import Link from 'next/link';
 const projects = [
   {
     title: "NFL Playoff Fantasy Draft Platform",
-    description: "Building a head-to-head fantasy football platform specifically for NFL playoffs. After searching extensively, nothing like this exists on the market - most fantasy platforms end before playoffs begin. Moving beyond complex spreadsheet formulas to create a dynamic draft system where friends compete with real-time player performance data and leaderboards.",
-    blogUrl: "/blog/nfl-fantasy-spreadsheet-to-web",
-    image: "/images/nfl-fantasy-pff.webp",
-    technologies: ["React", "Node.js", "Sports Data API", "Real-time Updates", "PostgreSQL"],
+    description: "A private playoff fantasy football app I built for my friends, because most fantasy platforms end before the playoffs begin. Snake draft, a live leaderboard, projected points and a game-by-game breakdown of every player's score. Built with Claude Code on React and Supabase, and going into its first real playoffs this January.",
+    blogUrl: "/blog/nfl-playoff-fantasy-finished",
+    image: "/images/fantasy-app/draft-desktop.png",
+    technologies: ["React", "TypeScript", "Supabase", "PostgreSQL", "Claude Code"],
     githubUrl: null,
     liveUrl: null,
     featured: true,
-    status: "Work in Progress",
-    comingSoon: true
+    status: "Built",
+    comingSoon: false
   },
   {
     title: "Help, I'm Smiling! (Executive Producer)",
@@ -133,6 +133,14 @@ export function ProjectsSection() {
                       </>
                     ) : (
                       <>
+                        {project.blogUrl && (
+                          <Button size="sm" className="w-full" asChild>
+                            <Link href={project.blogUrl}>
+                              <BookOpen className="w-4 h-4 mr-2" />
+                              Read the Story
+                            </Link>
+                          </Button>
+                        )}
                         {project.githubUrl && (
                           <Button size="sm" className="flex-1" asChild>
                             <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
