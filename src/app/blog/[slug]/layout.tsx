@@ -10,6 +10,15 @@ const blogPosts = {
     readingTime: '6 min read',
     image: '/images/muay-thai-group.jpg'
   },
+  'nfl-playoff-fantasy-finished': {
+    title: "I Said I'd Build It. Here's the Finished NFL Playoff Fantasy App",
+    description: "In January I promised a playoff fantasy app. Here is what actually shipped, what I changed from the plan, how it was built with Claude, and what is still left to do.",
+    date: '2026-12-15',
+    author: 'Binit Shrestha',
+    tags: ['React', 'Supabase', 'Claude Code', 'Product Development', 'Fantasy Football'],
+    readingTime: '6 min read',
+    image: '/images/fantasy-app/draft-desktop.png'
+  },
   'nfl-fantasy-spreadsheet-to-web': {
     title: 'From Spreadsheet Chaos to Web Platform: Building NFL Playoff Fantasy',
     description: 'The story of building a fantasy football platform for NFL playoffs after discovering nothing like it exists. From complex spreadsheet formulas to a full-stack web application with React and Node.js.',
@@ -83,6 +92,9 @@ export function generateStaticParams() {
     },
     {
       slug: 'nfl-fantasy-spreadsheet-to-web',
+    },
+    {
+      slug: 'nfl-playoff-fantasy-finished',
     },
   ];
 }

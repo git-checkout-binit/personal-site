@@ -25,6 +25,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/blog/nfl-playoff-fantasy-finished`,
+      lastModified: new Date('2026-12-15'),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/blog/nfl-fantasy-spreadsheet-to-web`,
       lastModified: new Date('2025-03-08'),
       changeFrequency: 'monthly',

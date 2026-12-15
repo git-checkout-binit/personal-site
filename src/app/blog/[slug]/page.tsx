@@ -25,7 +25,7 @@ const generateStructuredData = (post: BlogPost, slug: string) => {
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.description,
-    image: `${baseUrl}${slug === 'muay-thai-bangkok-fight-camp' ? '/images/muay-thai-belts.jpg' : '/images/nfl-fantasy-pff.webp'}`,
+    image: `${baseUrl}${slug === 'muay-thai-bangkok-fight-camp' ? '/images/muay-thai-belts.jpg' : slug === 'nfl-playoff-fantasy-finished' ? '/images/fantasy-app/draft-desktop.png' : '/images/nfl-fantasy-pff.webp'}`,
     author: {
       '@type': 'Person',
       name: post.author,
@@ -86,6 +86,16 @@ export default function BlogPost() {
         date: '2025-06-15',
         author: 'Binit Shrestha',
         tags: ['Travel', 'Martial Arts', 'Personal Growth', 'Bangkok', 'Challenge'],
+        readingTime: '6 min read',
+      });
+    } else if (slug === 'nfl-playoff-fantasy-finished') {
+      setPost({
+        slug: 'nfl-playoff-fantasy-finished',
+        title: "I Said I'd Build It. Here's the Finished NFL Playoff Fantasy App",
+        description: "In January I promised a playoff fantasy app. Here is what actually shipped, what I changed from the plan, how it was built with Claude, and what is still left to do.",
+        date: '2026-12-15',
+        author: 'Binit Shrestha',
+        tags: ['React', 'Supabase', 'Claude Code', 'Product Development', 'Fantasy Football'],
         readingTime: '6 min read',
       });
     } else if (slug === 'nfl-fantasy-spreadsheet-to-web') {
@@ -460,6 +470,12 @@ export default function BlogPost() {
               
               {post?.slug === 'nfl-fantasy-spreadsheet-to-web' && (
                 <>
+                  <div className="bg-primary/10 border border-primary/30 rounded-xl p-5 mb-8">
+                    <p className="text-base text-foreground">
+                      <strong>Update:</strong> I finished it, and not the way this post describes. It ended up on Supabase instead of Node and WebSockets.{' '}
+                      <Link href="/blog/nfl-playoff-fantasy-finished" className="underline text-primary">Read what actually shipped.</Link>
+                    </p>
+                  </div>
                   <p className="text-xl leading-relaxed text-muted-foreground italic border-l-4 border-primary/30 pl-6 py-4 bg-primary/5 rounded-r-lg">
                     &quot;There are no tools that let us do this nicely out there that I can see.&quot;
                   </p>
@@ -819,6 +835,201 @@ export default function BlogPost() {
                   </div>
                 </div>
               </div>
+                </>
+              )}
+
+              {post?.slug === 'nfl-playoff-fantasy-finished' && (
+                <>
+                  <p className="text-xl leading-relaxed text-muted-foreground italic border-l-4 border-primary/30 pl-6 py-4 bg-primary/5 rounded-r-lg">
+                    In January I wrote that I was building a playoff fantasy app and that a follow-up post was coming. This is that post, and the app is done.
+                  </p>
+
+                  <div className="my-12">
+                    <div>
+                      <img src="/images/fantasy-app/draft-desktop.png" alt="The draft room: a snake draft board with a drafter on the clock in round 3" className="w-full rounded-xl shadow-2xl border border-border" />
+                      <p className="text-sm text-muted-foreground mt-3">The draft room, mid-draft. Practice data, pick 20 of 56.</p>
+                    </div>
+                  </div>
+
+                  <h2 className="text-3xl md:text-4xl font-bold mt-16 mb-8 text-foreground flex items-center gap-4">
+                    <span className="text-4xl">📋</span> What I promised, and what happened
+                  </h2>
+                  <p className="text-lg leading-relaxed mb-6 text-muted-foreground">
+                    The first post had a progress list. Here it is against the real thing, with the misses included.
+                  </p>
+                  <div className="overflow-x-auto my-8">
+                    <table className="w-full text-left border-collapse">
+                      <thead>
+                        <tr className="border-b border-border">
+                          <th className="py-3 pr-4 text-foreground">I said</th>
+                          <th className="py-3 text-foreground">What shipped</th>
+                        </tr>
+                      </thead>
+                      <tbody className="text-muted-foreground">
+                        <tr className="border-b border-border"><td className="py-3 pr-4">User authentication</td><td className="py-3">✅ Name and password, with each person choosing their own. No email, no accounts to confirm.</td></tr>
+                        <tr className="border-b border-border"><td className="py-3 pr-4">Player database</td><td className="py-3">✅ Built from ESPN standings and season averages once the playoff field is set.</td></tr>
+                        <tr className="border-b border-border"><td className="py-3 pr-4">Snake draft with timer</td><td className="py-3">✅ The snake draft, live for everyone. 🟡 No timer. It shows how long the current pick has been waiting, and a commissioner can auto-pick.</td></tr>
+                        <tr className="border-b border-border"><td className="py-3 pr-4">Live scoring</td><td className="py-3">🟡 Scores come from ESPN, but an admin presses a button to load them. Not live, yet.</td></tr>
+                        <tr className="border-b border-border"><td className="py-3 pr-4">Leaderboards and bracket</td><td className="py-3">✅ Leaderboard with who is still alive, a bracket tab, and a breakdown of every player&apos;s points.</td></tr>
+                        <tr className="border-b border-border"><td className="py-3 pr-4">Mobile for draft day</td><td className="py-3">✅ Checked down to 320px wide.</td></tr>
+                        <tr className="border-b border-border"><td className="py-3 pr-4">Projections and analytics</td><td className="py-3">✅ Projected points, a Scout view, and team predictions.</td></tr>
+                        <tr><td className="py-3 pr-4">Trash talk and achievements</td><td className="py-3">❌ Not built. The group chat already does this better.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <h2 className="text-3xl md:text-4xl font-bold mt-16 mb-8 text-foreground flex items-center gap-4">
+                    <span className="text-4xl">🔧</span> I threw out my own tech plan
+                  </h2>
+                  <p className="text-lg leading-relaxed mb-6 text-muted-foreground">
+                    The first post said React, Node with Express, PostgreSQL and WebSockets. I did not build that. A server for eight friends is a server I would have to keep running, so I used Supabase instead: a Postgres database that also pushes changes to the page. There is no server of mine at all, and hosting costs nothing.
+                  </p>
+                  <p className="text-lg leading-relaxed mb-6 text-muted-foreground">
+                    The rule that shaped everything: anything that has to be trusted lives in the database, not the page. Whose turn it is, whether a player was already taken, who is allowed to pick. The page only reads and asks. That means the draft rebuilds fully from the database when you reload, so there is no reconnect logic to get wrong.
+                  </p>
+
+                  <div className="grid md:grid-cols-2 gap-6 my-10 items-start">
+                    <div>
+                      <img src="/images/fantasy-app/leaderboard-desktop.png" alt="The leaderboard with a practice season loaded" className="w-full rounded-xl shadow-2xl border border-border" />
+                      <p className="text-sm text-muted-foreground mt-3">Leaderboard. The orange banner marks it as made-up practice data.</p>
+                    </div>
+                    <div>
+                      <img src="/images/fantasy-app/breakdown-desktop.png" alt="Breakdown of one player&apos;s points by game" className="w-full rounded-xl shadow-2xl border border-border" />
+                      <p className="text-sm text-muted-foreground mt-3">Tap any player to see exactly where their points came from.</p>
+                    </div>
+                  </div>
+
+                  <h2 className="text-3xl md:text-4xl font-bold mt-16 mb-8 text-foreground flex items-center gap-4">
+                    <span className="text-4xl">🏈</span> The game itself
+                  </h2>
+                  <p className="text-lg leading-relaxed mb-6 text-muted-foreground">
+                    Everyone drafts seven players: QB, RB, RB, WR, WR, TE and one flex. No kickers. Most total points across the playoffs wins, with no head-to-head matchups. A catch is worth 1, every 10 yards rushing or receiving is 1, every 25 passing yards is 1, a touchdown is 6, an interception costs 2 and a lost fumble costs 2. A player on a team that gets knocked out stops scoring, which is where the strategy comes from.
+                  </p>
+
+                  <p className="text-lg leading-relaxed mb-6 text-muted-foreground">
+                    The fun part was the sign-in screen. Each of my friends gets their own full-screen animation every time they sign in, built around an inside joke about them. Nate&apos;s is a nurse who gets paged for a Code Brown. Mine is all gold. The rest stay a surprise.
+                  </p>
+                  <div className="grid grid-cols-3 gap-4 my-10 items-start max-w-2xl mx-auto">
+                    <div>
+                      <img src="/images/fantasy-app/intro-nate-1800.png" alt="Nate sign-in animation: a nurse cap and a Code Brown sign" className="w-full rounded-xl shadow-2xl border border-border" />
+                      <p className="text-sm text-muted-foreground mt-3">Nate, the nurse, getting paged.</p>
+                    </div>
+                    <div>
+                      <img src="/images/fantasy-app/intro-nate-3800.png" alt="Nate sign-in animation, later in the sequence" className="w-full rounded-xl shadow-2xl border border-border" />
+                      <p className="text-sm text-muted-foreground mt-3">Nate, a moment later.</p>
+                    </div>
+                    <div>
+                      <img src="/images/fantasy-app/intro-binit-phone.png" alt="The gold sign-in animation on a phone" className="w-full rounded-xl shadow-2xl border border-border" />
+                      <p className="text-sm text-muted-foreground mt-3">Mine: everything is gold.</p>
+                    </div>
+                  </div>
+
+                  <h2 className="text-3xl md:text-4xl font-bold mt-16 mb-8 text-foreground flex items-center gap-4">
+                    <span className="text-4xl">📱</span> A tour of the app
+                  </h2>
+                  <p className="text-lg leading-relaxed mb-6 text-muted-foreground">
+                    Everything works on a phone first, because that is where a draft actually happens. This is the draft room on a phone, one tab at a time: the available players with their projected points, the board by round, your own lineup, and a predictions screen for how far each team goes.
+                  </p>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 my-10 items-start">
+                    <div>
+                      <img src="/images/fantasy-app/draft-phone-players.png" alt="Available players with projected points on a phone" className="w-full rounded-xl shadow-2xl border border-border" />
+                      <p className="text-sm text-muted-foreground mt-3">Players</p>
+                    </div>
+                    <div>
+                      <img src="/images/fantasy-app/draft-phone-board.png" alt="The draft board by round on a phone" className="w-full rounded-xl shadow-2xl border border-border" />
+                      <p className="text-sm text-muted-foreground mt-3">Board</p>
+                    </div>
+                    <div>
+                      <img src="/images/fantasy-app/draft-phone-roster.png" alt="My lineup with open spots on a phone" className="w-full rounded-xl shadow-2xl border border-border" />
+                      <p className="text-sm text-muted-foreground mt-3">Roster</p>
+                    </div>
+                    <div>
+                      <img src="/images/fantasy-app/draft-phone-teams.png" alt="Predicting how far each team goes on a phone" className="w-full rounded-xl shadow-2xl border border-border" />
+                      <p className="text-sm text-muted-foreground mt-3">Teams</p>
+                    </div>
+                  </div>
+                  <p className="text-lg leading-relaxed mb-6 text-muted-foreground">
+                    Before the draft starts, everyone gets a lobby with a Scout tab. You predict how many games each team will play, which feeds every player&apos;s projected points, and you star the players you want. There is also an Example tab that shows a made-up finished season, so nobody has to guess what the app looks like once the games start.
+                  </p>
+                  <div className="grid md:grid-cols-2 gap-6 my-10 items-start">
+                    <div>
+                      <img src="/images/fantasy-app/scout-desktop.png" alt="The Scout tab where you predict how far each team goes" className="w-full rounded-xl shadow-2xl border border-border" />
+                      <p className="text-sm text-muted-foreground mt-3">Scout: predict each team&apos;s run, then star players.</p>
+                    </div>
+                    <div>
+                      <img src="/images/fantasy-app/example-desktop.png" alt="The Example tab showing a made-up finished season" className="w-full rounded-xl shadow-2xl border border-border" />
+                      <p className="text-sm text-muted-foreground mt-3">Example: a made-up season so you know what is coming.</p>
+                    </div>
+                  </div>
+
+                  <p className="text-lg leading-relaxed mb-6 text-muted-foreground">
+                    Once the games start there is a bracket that shows every result by round, and a recap of the whole draft board so you can see who took whom.
+                  </p>
+                  <div className="grid md:grid-cols-2 gap-6 my-10 items-start">
+                    <div>
+                      <img src="/images/fantasy-app/bracket-desktop.png" alt="The playoff bracket by round" className="w-full rounded-xl shadow-2xl border border-border" />
+                      <p className="text-sm text-muted-foreground mt-3">The bracket, filled in by round.</p>
+                    </div>
+                    <div>
+                      <img src="/images/fantasy-app/draft-recap-desktop.png" alt="The full draft board with every pick" className="w-full rounded-xl shadow-2xl border border-border" />
+                      <p className="text-sm text-muted-foreground mt-3">The full draft board, round by round.</p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-4 my-10 items-start max-w-2xl mx-auto">
+                    <div>
+                      <img src="/images/fantasy-app/scout-phone.png" alt="The Scout tab on a phone" className="w-full rounded-xl shadow-2xl border border-border" />
+                      <p className="text-sm text-muted-foreground mt-3">Scout</p>
+                    </div>
+                    <div>
+                      <img src="/images/fantasy-app/bracket-phone.png" alt="The bracket on a phone" className="w-full rounded-xl shadow-2xl border border-border" />
+                      <p className="text-sm text-muted-foreground mt-3">Bracket</p>
+                    </div>
+                    <div>
+                      <img src="/images/fantasy-app/leaderboard-phone-scrolled.png" alt="The leaderboard with one team&apos;s lineup on a phone" className="w-full rounded-xl shadow-2xl border border-border" />
+                      <p className="text-sm text-muted-foreground mt-3">Leaderboard</p>
+                    </div>
+                  </div>
+                  <p className="text-lg leading-relaxed mb-6 text-muted-foreground">
+                    And there is an admin side for the commissioner: restarting the draft, playing out a practice season, loading real results from ESPN, and checking or fixing every player&apos;s stat line before it counts.
+                  </p>
+                  <div className="grid md:grid-cols-2 gap-6 my-10 items-start">
+                    <div>
+                      <img src="/images/fantasy-app/admin-gameday.png" alt="The admin Game day screen" className="w-full rounded-xl shadow-2xl border border-border" />
+                      <p className="text-sm text-muted-foreground mt-3">Game day: draft controls, practice games and the manual ESPN button.</p>
+                    </div>
+                    <div>
+                      <img src="/images/fantasy-app/admin-stats.png" alt="The admin stats screen where every line can be verified or edited" className="w-full rounded-xl shadow-2xl border border-border" />
+                      <p className="text-sm text-muted-foreground mt-3">Stats: every line can be checked, edited or verified.</p>
+                    </div>
+                  </div>
+
+                  <h2 className="text-3xl md:text-4xl font-bold mt-16 mb-8 text-foreground flex items-center gap-4">
+                    <span className="text-4xl">🤖</span> How I actually built it
+                  </h2>
+                  <p className="text-lg leading-relaxed mb-6 text-muted-foreground">
+                    Claude Code wrote the code. I directed it: what the app should do, what the rules are, what is too much, and what to cut. I read what it produced, made the calls, and approved every deploy and every change to the live database.
+                  </p>
+                  <ul className="list-disc pl-6 space-y-3 text-lg text-muted-foreground mb-8">
+                    <li><strong>Small steps with checks.</strong> Before anything touched the real database, it ran against a local copy built from the same SQL files, so a draft, a restore and a lockout could be tested without risk.</li>
+                    <li><strong>A practice season.</strong> The whole app can run on made-up games, so the leaderboard and scoring could be tested well before the real playoffs. Every screenshot in this post is practice data.</li>
+                    <li><strong>A real browser for testing.</strong> Claude drove Chrome to click through the draft, check phone layouts and capture the screenshots above.</li>
+                    <li><strong>Backups and recovery.</strong> Admins can download the whole league in one file, and a script can rebuild it from nothing. Passwords are only stored as hashes, so there is nothing readable to lose.</li>
+                  </ul>
+
+                  <h2 className="text-3xl md:text-4xl font-bold mt-16 mb-8 text-foreground flex items-center gap-4">
+                    <span className="text-4xl">🚧</span> What is left
+                  </h2>
+                  <p className="text-lg leading-relaxed mb-6 text-muted-foreground">
+                    I have not run a real playoff on it yet. That is the actual test, and it starts in January. Two things I want done before then:
+                  </p>
+                  <ol className="list-decimal pl-6 space-y-3 text-lg text-muted-foreground mb-8">
+                    <li><strong>One-step field import.</strong> The moment the playoff picture is set, one button loads every player and resets the draft, so everyone lands on the pre-draft view.</li>
+                    <li><strong>Scores with no human in the loop.</strong> A scheduled job loads results from ESPN every few minutes on game days, and an AI check reads the box scores to catch what the feed misses, like two-point conversions. Anything that disagrees gets flagged instead of silently changed.</li>
+                  </ol>
+                  <p className="text-lg leading-relaxed mb-6 text-muted-foreground">
+                    In January I wrote that the goal was to build something specific and great for playoff fantasy. It is built. Now it has to survive actual football.
+                  </p>
                 </>
               )}
             </div>

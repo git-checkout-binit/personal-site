@@ -51,6 +51,17 @@ export default function BlogPage() {
     // In the future, this could be fetched from an API or CMS
     const hardcodedPosts = [
       {
+        slug: 'nfl-playoff-fantasy-finished',
+        title: "I Said I'd Build It. Here's the Finished NFL Playoff Fantasy App",
+        description: "In January I promised a playoff fantasy app. Here is what actually shipped, what I changed from the plan, how it was built with Claude, and what is still left to do.",
+        date: '2026-12-15',
+        author: 'Binit Shrestha',
+        tags: ['React', 'Supabase', 'Claude Code', 'Product Development', 'Fantasy Football'],
+        readingTime: '6 min read',
+        image: '/images/fantasy-app/draft-desktop.png',
+        imageAlt: 'The NFL Playoff Fantasy draft room'
+      },
+      {
         slug: 'muay-thai-bangkok-fight-camp',
         title: 'What I Learned Living in a Bangkok Muay Thai Fight Camp',
         description: 'How I accidentally joined a Muay Thai fight camp in Bangkok during a solo backpacking trip. Three lessons learned from training with real fighters in sweltering heat.',
